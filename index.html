@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heygo App 界面素材库</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#E8F1FA;--card:#fff;--ink:#0E1A2B;--sub:#5B6B80;--line:#D7E3EF;--mint:#2EEBC9;--lime:#B4F222;--dark:#0F1720}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+header{padding:40px 0 18px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--lime));color:#06231d}
+h1{font-size:34px;line-height:1.2;margin:14px 0 8px;letter-spacing:-.5px}
+.lead{color:var(--sub);font-size:15px;line-height:1.7;margin:0;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{font-size:12.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.bulk{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn svg{width:16px;height:16px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(232,241,250,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -20px;padding:10px 20px;border-bottom:1px solid transparent}
+.bar.stuck{border-color:var(--line)}
+.bar-in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;font-size:14px;padding:8px 14px;border-radius:99px;color:var(--sub);cursor:pointer;font-weight:600}
+.tab.on{background:var(--dark);color:#fff}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg b{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;color:var(--sub);cursor:pointer}
+.seg b.on{background:linear-gradient(90deg,var(--mint),var(--lime));color:#06231d}
+section{padding-top:34px;scroll-margin-top:64px}
+section h2{font-size:22px;margin:0 0 4px}
+section p.gd{margin:0 0 16px;color:var(--sub);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:14px 14px 14px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(14,26,43,.04),0 8px 24px -14px rgba(14,26,43,.18)}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#F3F8FD,#E3EEF8);cursor:zoom-in;aspect-ratio:9/17.5;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot.raw img{object-fit:cover;object-position:top;border-radius:0}
+.card h3{font-size:15px;margin:12px 2px 4px}
+.card .d{font-size:12.5px;line-height:1.6;color:var(--sub);margin:0 2px 12px;flex:1}
+.acts{display:flex;gap:8px}
+.acts a{flex:1;text-align:center;font-size:13px;font-weight:600;padding:9px 0;border-radius:10px;background:#EEF4FA;color:var(--ink)}
+.acts a.k{background:var(--dark);color:#fff}
+footer{margin-top:50px;color:var(--sub);font-size:12.5px;line-height:1.8}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(9,14,22,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:calc(100vh - 150px);max-width:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto;border-radius:6px}
+.lb .cap{color:#fff;font-size:14px;margin:12px 0 4px;text-align:center}
+.lb .hint{color:#9fb0c3;font-size:12.5px;margin-bottom:10px;text-align:center}
+.lb .row{display:flex;gap:10px}
+.lb .row a,.lb .row button{font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;background:#fff;color:var(--ink);border:0;cursor:pointer}
+.lb .x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:0;font-size:22px;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:0;font-size:22px;cursor:pointer}
+.lb .prev{left:16px}.lb .next{right:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:640px){
+ .wrap{padding:0 14px 60px} .bar{margin:0 -14px;padding:8px 14px}
+ header{padding:26px 0 10px} h1{font-size:26px} .lead{font-size:14px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px} .card{padding:10px;border-radius:18px}
+ .card h3{font-size:13.5px} .card .d{font-size:12px} .acts{flex-direction:column;gap:6px} .acts a{padding:8px 0;font-size:12.5px}
+ .lb .nav{display:none} .bulk .btn{flex:1;justify-content:center;padding:11px 8px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">● 线上正式版 v1.2.1 · 实机界面</span>
+  <h1>Heygo App 界面素材库</h1>
+  <p class="lead">全部画面由线上正式版 App 的真实代码渲染，填入演示用的虚拟账号与数据，可直接用于海报、详情页、短视频与 PPT。每张图提供两种版本：<b>原图</b>（iPhone 17 Pro 全屏截图 1206×2622）和<b>样机图</b>（带 iPhone 边框，透明背景 PNG）。</p>
+  <div class="meta"><span>首页</span><span>Memory 雪迹</span><span>指标 · Heygo IQ</span><span>Chatbot</span><span>训练目标</span><span id="cnt"></span></div>
+  <div class="bulk">
+    <a class="btn primary" id="zipS" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>全部原图 ZIP</span></a>
+    <a class="btn" id="zipM" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>全部样机图 ZIP</span></a>
+  </div>
+</header>
+<div class="bar" id="bar"><div class="bar-in">
+  <div class="tabs" id="tabs"></div>
+  <div class="seg" id="seg"><b data-v="m" class="on">样机图</b><b data-v="s">原图</b></div>
+</div></div>
+<main id="main"></main>
+<footer>
+  使用说明：电脑上点「下载」直接保存 PNG；手机上点图片放大后<b>长按图片</b>即可保存到相册（飞书内打开如无法下载，点右上角「···」用浏览器打开）。<br>
+  画面中的昵称、头像、雪场成绩、对话内容均为演示数据，不对应任何真实用户。对外使用时请沿用「AI 陪伴搭子」等对外口径。
+</footer>
+</div>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="关闭">×</button>
+  <button class="nav prev" id="lbp" aria-label="上一张">‹</button>
+  <button class="nav next" id="lbn" aria-label="下一张">›</button>
+  <img id="lbi" alt="">
+  <div class="cap" id="lbc"></div>
+  <div class="hint">手机：长按图片保存　电脑：点下方按钮下载</div>
+  <div class="row"><a id="lbs" download>下载原图</a><a id="lbm" download>下载样机图</a></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const GROUPS=[{"id": "home", "name": "首页", "desc": "赛季总览：Heygo IQ、滑行里程、训练目标与雪迹"}, {"id": "memory", "name": "Memory 雪迹", "desc": "每个雪日、每一趟、每一段的完整回放"}, {"id": "metrics", "name": "指标", "desc": "Heygo IQ 与进阶指标、片段级拆解、滑行轨迹"}, {"id": "chat", "name": "Chatbot", "desc": "随时问 Heygo：报告卡片、语音反馈、自由问答"}, {"id": "training", "name": "训练目标", "desc": "从建议到达标，逐趟追踪进步"}];const ITEMS=[{"g": "home", "n": "01_home", "fn": "Heygo-01_home", "t": "首页 · 赛季总览", "d": "Heygo IQ 152、雪场与雪日、里程/转弯/落差/最高速度，训练目标进度一屏看全"}, {"g": "home", "n": "02_home_memories", "fn": "Heygo-02_home_memories", "t": "首页 · 雪迹", "d": "按月份归档的每一个雪日，弯形缩略图 + 当天最高 Heygo IQ"}, {"g": "memory", "n": "03_memory_all", "fn": "Heygo-03_memory_all", "t": "全部雪迹", "d": "整个雪季的雪日时间线"}, {"g": "memory", "n": "04_memory_day", "fn": "Heygo-04_memory_day", "t": "雪日详情", "d": "当天数据总览 + AI 生成的雪日报告（今日高光、下一步）"}, {"g": "memory", "n": "05_memory_runs", "fn": "Heygo-05_memory_runs", "t": "雪日 · 滑行记录", "d": "当天每一趟的弯形缩略图、一句话回顾和 Heygo IQ"}, {"g": "memory", "n": "06_day_report", "fn": "Heygo-06_day_report", "t": "雪日报告", "d": "今日故事、今日高光、Heygo 洞察"}, {"g": "memory", "n": "07_day_report_charts", "fn": "Heygo-07_day_report_charts", "t": "雪日报告 · 数据图表", "d": "全维度滑行今日表现、立刃角度逐趟变化"}, {"g": "memory", "n": "08_run_detail", "fn": "Heygo-08_run_detail", "t": "单趟详情", "d": "单趟数据 + 第 N 趟报告、下一趟建议、动作视频"}, {"g": "memory", "n": "09_run_segments", "fn": "Heygo-09_run_segments", "t": "单趟 · 片段列表", "d": "每一段的转弯次数、最高速度、最大立刃与 Heygo IQ"}, {"g": "metrics", "n": "13_iq_total", "fn": "Heygo-13_iq_total", "t": "Heygo IQ 总分", "d": "历史最佳与达成片段"}, {"g": "metrics", "n": "14_iq_metrics", "fn": "Heygo-14_iq_metrics", "t": "Heygo IQ · 进阶指标", "d": "流畅度维度下的立刃流畅度、节奏、弯型"}, {"g": "metrics", "n": "10_segment", "fn": "Heygo-10_segment", "t": "片段详情", "d": "AI 一句话点评 + 转弯/落差/速度/立刃"}, {"g": "metrics", "n": "11_segment_radar", "fn": "Heygo-11_segment_radar", "t": "片段 · 四维雷达", "d": "流畅度、施压、相似度、时机四维能力 + 坡度/节奏/半径"}, {"g": "metrics", "n": "12_segment_track", "fn": "Heygo-12_segment_track", "t": "片段 · 滑行轨迹", "d": "按立刃角度着色的真实轨迹，标出换刃时刻与立刃峰值"}, {"g": "metrics", "n": "15_profile", "fn": "Heygo-15_profile", "t": "我的", "d": "个人档案、Pro、历史最高 Heygo IQ 与四维能力、设备电量"}, {"g": "chat", "n": "16_chat_qa", "fn": "Heygo-16_chat_qa", "t": "对话 · 自由问答", "d": "问「为什么第 1 趟是最佳」「下次练什么」，结合自己的数据回答"}, {"g": "chat", "n": "17_chat_cards", "fn": "Heygo-17_chat_cards", "t": "对话 · 报告卡片", "d": "雪日报告、今日突破等卡片自动推送到对话里"}, {"g": "chat", "n": "18_live_ride", "fn": "Heygo-18_live_ride", "t": "滑行中 · 实时陪伴", "d": "滑行中实时数据 + 每趟结束的语音点评卡片"}, {"g": "training", "n": "19_training", "fn": "Heygo-19_training", "t": "训练目标 · 我的训练", "d": "圆滑弯形：最近一趟 vs 目标、里程碑与达标进度"}, {"g": "training", "n": "20_training_runs", "fn": "Heygo-20_training_runs", "t": "训练目标 · 每趟表现", "d": "逐趟得分曲线与每趟进展说明"}, {"g": "training", "n": "21_training_lesson", "fn": "Heygo-21_training_lesson", "t": "训练目标 · 动作讲解", "d": "目标动作的要领讲解"}];const ZIPS={"screens": 6.1, "mockups": 7.8};
+let mode='m', cur=-1;
+const $=id=>document.getElementById(id);
+const src=(it,k)=>k==='s'?`screens/${it.fn}.png`:`mockups/${it.fn}-iPhone.png`;
+function render(){
+  $('cnt').textContent=`共 ${ITEMS.length} 张 × 2 种版本`;
+  $('zipS').href='Heygo-App-screens.zip'; $('zipS').querySelector('span').textContent=`全部原图 · ${ZIPS.screens}MB`;
+  $('zipM').href='Heygo-App-mockups.zip'; $('zipM').querySelector('span').textContent=`全部样机图 · ${ZIPS.mockups}MB`;
+  $('tabs').innerHTML=GROUPS.map((g,i)=>`<div class="tab${i?'':' on'}" data-g="${g.id}">${g.name}</div>`).join('');
+  $('main').innerHTML=GROUPS.map(g=>`<section id="g-${g.id}"><h2>${g.name}</h2><p class="gd">${g.desc}</p><div class="grid">${
+    ITEMS.map((it,i)=>it.g!==g.id?'':`<div class="card"><div class="shot${mode==='s'?' raw':''}" data-i="${i}"><img loading="lazy" src="${mode==='s'?src(it,'s'):'thumbs/'+it.fn+'.webp'}" alt="${it.t}"></div><h3>${it.t}</h3><p class="d">${it.d}</p><div class="acts"><a class="k" href="${src(it,'s')}" download="${it.fn}.png">下载原图</a><a href="${src(it,'m')}" download="${it.fn}-iPhone.png">下载样机图</a></div></div>`).join('')
+  }</div></section>`).join('');
+}
+function open(i){cur=(i+ITEMS.length)%ITEMS.length;const it=ITEMS[cur];$('lbi').src=src(it,mode==='s'?'s':'m');$('lbc').textContent=`${it.t}（${cur+1}/${ITEMS.length}）`;
+  $('lbs').href=src(it,'s');$('lbs').download=it.fn+'.png';$('lbm').href=src(it,'m');$('lbm').download=it.fn+'-iPhone.png';$('lb').classList.add('on');document.body.style.overflow='hidden'}
+function close(){$('lb').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.shot'); if(s){open(+s.dataset.i);return}
+  const t=e.target.closest('.tab'); if(t){document.getElementById('g-'+t.dataset.g).scrollIntoView({behavior:'smooth'});return}
+  const b=e.target.closest('#seg b'); if(b){mode=b.dataset.v;document.querySelectorAll('#seg b').forEach(x=>x.classList.toggle('on',x===b));render();document.querySelectorAll('section').forEach(s=>io.observe(s));return}
+  const a=e.target.closest('a[download]'); if(a){toast('开始下载… 如未开始，请点开图片后长按保存')}
+});
+$('lbx').onclick=close;$('lbp').onclick=()=>open(cur-1);$('lbn').onclick=()=>open(cur+1);
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+let tx=0;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)open(cur+(dx<0?1:-1))});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(2);document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.g===id))}})},{rootMargin:'-45% 0px -50% 0px'});
+window.addEventListener('scroll',()=>$('bar').classList.toggle('stuck',window.scrollY>200),{passive:true});
+render();document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
